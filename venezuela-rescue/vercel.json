@@ -1,0 +1,16 @@
+{
+  "crons": [
+    {
+      "path": "/api/sync/venezuelatebusca",
+      "schedule": "*/5 * * * *"
+    },
+    {
+      "path": "/api/sync/desaparecidos",
+      "schedule": "*/15 * * * *"
+    },
+    {
+      "path": "/api/sync/ninos",
+      "schedule": "*/30 * * * *"
+    }
+  ]
+}
