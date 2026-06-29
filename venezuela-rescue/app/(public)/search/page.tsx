@@ -1,8 +1,11 @@
-export default function SearchPage() {
-  return (
-    <main className="min-h-screen p-4">
-      <h1 className="text-2xl font-bold">Buscar Personas — ReencuentroVE</h1>
-      <p className="text-muted-foreground mt-2">Búsqueda universal en todas las fuentes. (Módulo 3 — por implementar)</p>
-    </main>
-  )
+import type { Metadata } from 'next'
+import { SearchPage } from '@/components/search/SearchPage'
+
+export const metadata: Metadata = {
+  title: 'Buscar Personas · ReencuentroVE',
+  description: 'Busca sobrevivientes y desaparecidos del terremoto de Venezuela 2026 en todas las fuentes simultáneamente.',
+}
+
+export default function Page() {
+  return <SearchPage />
 }

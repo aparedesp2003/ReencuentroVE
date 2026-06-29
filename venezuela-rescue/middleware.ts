@@ -44,7 +44,8 @@ export async function middleware(request: NextRequest) {
   }
 
   // Sync API routes are protected by a shared secret, not session auth.
-  if (pathname.startsWith('/api/sync')) {
+  // Only enforce when CRON_SECRET is set (skipped in local dev where it's blank).
+  if (pathname.startsWith('/api/sync') && process.env.CRON_SECRET) {
     const secret = request.headers.get('x-cron-secret')
     if (secret !== process.env.CRON_SECRET) {
       return new NextResponse('Unauthorized', { status: 401 })
